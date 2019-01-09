@@ -2,7 +2,8 @@ Using DirectX to render images in a Windows::Forms-based application is very eas
 
 ```
 HWND hwnd = (HWND)control.Handle;
-graphics.Factory->CreateSwapChainForHwnd(queue, hwnd, &swapChainDesc, nullptr, nullptr, &swapChain1);
+graphics.Factory->CreateSwapChainForHwnd(
+    queue, hwnd, &swapChainDesc, nullptr, nullptr, &swapChain1);
 ```
 
 In WPF and UWP it's more difficult, because these frameworks don't use windows in WinAPI's understanding, but draw everything manually in one window. The easiest approach in such a case is to use the control called WindowsFormsHost to wrap a Windows::Forms control in a WPF project. Then the solution is identical to the above one.
